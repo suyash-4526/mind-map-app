@@ -1,0 +1,62 @@
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    overflow: hidden; /* Prevent scrollbars */
+}
+.mind-map-container {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 80px); /* Adjust height for header/footer */
+    background-color: #f3f4f6; /* Gray-100 */
+    border-radius: 0.75rem; /* rounded-xl */
+    overflow: hidden;
+    touch-action: none; /* Prevent browser touch actions */
+}
+.mind-map-node {
+    min-width: 120px;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+    user-select: none; /* Prevent text selection during drag */
+}
+.mind-map-node.dragging {
+    cursor: grabbing;
+    z-index: 1000; /* Bring dragged node to front */
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); /* Shadow for dragging */
+}
+.mind-map-node.connecting-mode {
+    border-color: #f97316; /* Orange-500 */
+    cursor: crosshair;
+}
+.mind-map-container.grabbing {
+    cursor: grabbing;
+}
+.svg-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allow clicks to pass through to nodes */
+    z-index: 1; /* Below nodes */
+}
+/* Custom scrollbar for better aesthetics */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #e2e8f0; /* Gray-200 */
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: #94a3b8; /* Slate-400 */
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b; /* Slate-500 */
+}
+
